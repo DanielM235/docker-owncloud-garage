@@ -1,0 +1,36 @@
+# Nginx Additional Configuration
+
+Place additional Nginx configuration files in this directory.
+
+Files here will be automatically included by the main nginx.conf.
+
+## Examples
+
+### Custom upstream
+```nginx
+# custom-upstream.conf
+upstream custom_backend {
+    server backend1:8080;
+    server backend2:8080;
+}
+```
+
+### Custom location
+```nginx
+# custom-location.conf
+location /custom {
+    proxy_pass http://custom_backend;
+}
+```
+
+### Rate limiting
+```nginx
+# rate-limit.conf
+limit_req_zone $binary_remote_addr zone=custom:10m rate=5r/s;
+```
+
+## Notes
+
+- Files must end with `.conf`
+- Configuration is loaded in alphabetical order
+- Test configuration with: `docker compose exec nginx nginx -t`

@@ -1,1 +1,45 @@
+# Environment files
 .env
+*.env
+!.env.example
+
+# SSL Certificates
+*.pem
+*.key
+*.crt
+*.csr
+certs/
+!certs/.gitkeep
+
+# Secrets
+secrets/
+*.secret
+
+# Data directories
+data/
+metadata/
+logs/
+
+# Backups
+*.tar.gz
+*.zip
+backups/
+
+# Docker volumes
+volumes/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.log
+*.tmp
+tmp/

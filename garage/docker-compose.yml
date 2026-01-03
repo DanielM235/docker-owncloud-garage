@@ -1,0 +1,34 @@
+services:
+  garage:
+    image: dxflrs/garage:v1.0.0
+    container_name: garage-s3
+    restart: unless-stopped
+    networks:
+      - garage-network
+    ports:
+      - "3900:3900"  # S3 API
+      - "3902:3902"  # K2V API (optional)
+      - "3903:3903"  # Admin API
+    volumes:
+      - garage-data:/var/lib/garage/data
+      - garage-meta:/var/lib/garage/meta
+      - ./garage.toml:/etc/garage.toml:ro
+    environment:
+      RUST_LOG: garage=info
+    healthcheck:
+      test: ["CMD", "garage", "stats", "--json"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  garage-network:
+    name: ${GARAGE_NETWORK:-garage-network}
+    driver: bridge
+
+volumes:
+  garage-data:
+    driver: local
+  garage-meta:
+    driver: local
